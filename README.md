@@ -1,28 +1,46 @@
-# Movie Character Chatbot
+# 🎭 Movie Character Chatbot
 
-Chat with Batman, Iron Man, or the Joker — powered by Groq + LLaMA 3.
+A minimal GenAI web app where users can chat with iconic movie characters — each powered by prompt-engineered personalities.
 
-## Setup
+## 🚀 Features
+
+* Select a character (Batman, Iron Man, Joker)
+* Chat in real-time with AI responses **in character**
+* Lightweight, fast, and fully serverless
+
+## 🧠 Tech Stack
+
+* **Frontend/Backend:** Next.js (App Router)
+* **LLM:** LLaMA 3.1 8B via Groq API
+* **Tracing & Observability:** LangSmith
+* **Deployment:** Vercel
+
+## ⚙️ How It Works
+
+User input is sent to an API route, where a **character-specific system prompt** is injected before calling the Groq LLM. The model generates a response while maintaining strict role-play consistency.
+
+## 🛠️ Run Locally
 
 ```bash
 npm install
-cp .env.local.example .env.local
-# add your Groq API key to .env.local
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Create a `.env.local` file:
 
-## Deploy on Vercel
+```
+GROQ_API_KEY=your_key_here
+```
 
-1. Push to GitHub
-2. Import to Vercel
-3. Add `GROQ_API_KEY` in Vercel Environment Variables
-4. Deploy
+## 🌐 Deployment
 
-## Stack
+Deployed on Vercel with environment variables configured in the dashboard.
 
-- Next.js 14 (App Router)
-- JavaScript
-- Groq API (llama3-70b-8192)
-- Plain CSS
+## 📌 Notes
+
+* No database, no RAG — pure prompt engineering
+* Designed for speed, simplicity, and reliability in constrained environments (e.g., exams)
+
+---
+
+Built for rapid prototyping and demonstrating applied GenAI concepts.
